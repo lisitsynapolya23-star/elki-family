@@ -22,30 +22,94 @@ form{display:flex;gap:.45em}input{background:#fff9e8;border:2px solid var(--ink)
 .board{display:grid;grid-template-columns:2.3fr repeat(3,1fr);text-align:left;align-items:center;gap:.35em .62em;font-weight:700;width:min(84vw,38em);font-size:1.09em}.board button{padding:.29em 0;font-family:U}.board button:disabled{background:transparent}.result{font:800 1.45em U;color:var(--red);letter-spacing:-.04em}
 .intro{display:grid;grid-template-columns:40% 1fr;min-height:90vh}.intro section{padding:4vw;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:4vh}.intro h2{font-size:2em}.intro .poster{background-position:67% center}
 @media(max-aspect-ratio: 5/4){body{font-size:clamp(16px,3vw,25px)}.lobby main,.intro{display:block}.cover,.intro .poster{height:44vw;border:none;background-position:50% 42%}.lobby header{position:static;width:auto;height:7vh}.index{padding:4vw 6vw;gap:6vw}h1{font-size:10vw}h1 span{display:inline}nav button{padding:2vh 0}.row,form{flex-wrap:wrap;justify-content:center}input{width:10em}.board{width:95vw;font-size:.9em}.grid{grid-template-columns:1fr 1fr}.scores{font-size:.85em}header div{gap:.7em}header{font-size:.73em}.stage{gap:2vh}h2{font-size:1.25em}}
+.scene{aspect-ratio:1;background-image:url(data:image/png;base64,SCENEDATA);background-size:304% 304%;background-position:var(--xy);flex:none;width:var(--size,30vh);border:2px solid var(--ink)}
+@media(min-aspect-ratio:5/4){
+header{height:8vh;font-size:.89em}.stage{min-height:92vh;gap:2vh;padding:1.5vh 4vw 2vh}.intro{min-height:92vh}.index .label{font-size:.85em}nav small{font-size:.84em}nav b{font-size:1.26em}nav button{padding:1.9vh 0}
+}
+.status{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4vw;border-bottom:2px solid;padding-bottom:1.5vh}.status .progress{width:42%;gap:1.35vw;font-size:.93em}.status .scores{font-size:1.02em;gap:1.2em}.track{background:#d4be97}.status .scores span:first-child:after{left:.32em}.turn{padding:.2em .42em}
+.play{--bg:#073e36;--fg:#fff0d2;--accent:#ffcd35}
+.play .status{margin-bottom:auto}.control{margin-top:auto;display:flex;align-items:center;justify-content:space-between;width:100%;gap:.4em}
+.control button,.control input{font-size:1em;padding:.42em .65em}.control input{width:13em}.control .actions{gap:.2em}.actions button{font-size:1.1em}
+#note:empty{display:none}#note{font-size:.89em}#note:not(:empty){position:fixed;background:var(--ink);color:white;bottom:11vh;padding:.4em 1em;z-index:2}
+.prompt{display:flex;align-items:center;justify-content:space-between;gap:3vw;text-align:left;width:100%;color:var(--fg);background:var(--bg);padding:2.5vh 2vw}.prompt .scene{--size:32vh}.prompt section{flex:1}
+.prompt h2,.survey h2{font:760 2em/1.1 G;letter-spacing:-.035em;text-wrap:pretty;max-width:none}.prompt h2.short{font:760 2.04em/1.13 U;letter-spacing:-.055em}.prompt h2.long{font-size:1.79em}
+.kicker{font:720 .84em/1.25 U;letter-spacing:.01em;color:var(--accent);margin-bottom:1.8vh}
+.reverse{flex-direction:row-reverse}.reverse .scene{transform:rotate(-2deg);border:solid .25em var(--paper)}
+.letter{background:transparent;color:var(--ink);padding:0}.letter .kicker{color:var(--red)}.letter .scene{transform:rotate(2deg);box-shadow:.5em .5em var(--yellow);margin:.7em}.letter h2{font-family:U;font-size:1.85em;letter-spacing:-.05em}
+.choices{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.15vw}.choice{font-size:1.21em;display:flex;align-items:center;text-align:left;gap:.62em;padding:.45em .58em;line-height:1.1}.choice b{font:800 .85em U;color:var(--red)}.choice:hover b{color:inherit}.choice:disabled{text-decoration:line-through}
+.survey{display:grid;width:100%;align-items:center;grid-template-columns:1.12fr 1fr;gap:3vw;text-align:left}.survey .grid{grid-template-columns:1fr;width:100%;font-size:1.16em;gap:.6vh}.survey .grid div{justify-content:space-between;padding:.36em .7em;min-height:8vh;font-weight:670}.survey .grid b{color:var(--yellow)}.survey .grid .open b{color:var(--ink)}.survey .kicker{color:var(--red)}.survey .scene{--size:21vh;transform:rotate(-3deg);margin:0 0 2.6vh .4vw;box-shadow:.28em .28em var(--yellow)}.survey h2{font-size:1.91em}.survey .grid div:not(.hit,.open){font:800 .84em U;border-bottom:2px solid;background:transparent}.survey .grid div:not(.hit,.open):after{content:'✳';color:var(--red)}
+.topics{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.7vh 1.5vw}.topic{background:var(--ink);color:var(--paper);padding:1.75vh .6em;display:flex;flex-direction:column;gap:1.55vh;justify-content:space-between}.topic:nth-child(3n+2){background:#162e52}.topic:nth-child(3n){background:#902f22}.topic b{font:700 1.1em U;letter-spacing:-.04em}.topic div{display:flex;gap:.3em}.topic button{flex:1;font:800 1.03em U;background:var(--paper);color:var(--ink);padding:.34em 0}.topic button:hover:not(:disabled){background:var(--yellow);color:var(--ink)}
+.verdict{display:flex;align-items:center;gap:3vw;text-align:left;width:100%;margin:auto 0}.verdict .scene{--size:42vh}.verdict h2{font:750 1.36em/1.1 G;letter-spacing:-.025em}.verdict p{font-size:1.15em;margin-top:.65em}.verdict .result{font-size:1.8em;margin-top:.5em}.verdict .kicker{color:var(--red)}.verdict+.row{margin:0 0 3vh}.finale .scene{--size:36vh}.finale h2{font-size:1.95em}.finale p{font-size:1.2em}.finale .scores{font-size:1.33em}
+@media(max-aspect-ratio:5/4){
+.status,.control{flex-direction:column;gap:.5em}.status .progress{width:100%}.status .scores{font-size:.87em}
+.prompt,.verdict,.reverse{flex-direction:column}.prompt .scene,.verdict .scene,.survey .scene{--size:22vw}.prompt h2,.prompt h2.short,.prompt h2.long,.survey h2{font-size:1.5em}
+.survey{grid-template-columns:1fr}.survey .scene{display:none}.survey .grid{grid-template-columns:1fr 1fr;font-size:1em}.control input{width:10em}.choices{grid-template-columns:1fr}.topics{grid-template-columns:1fr 1fr;font-size:.8em}.verdict .result{font-size:1.35em}.topic button{font-size:.86em}
+}
 </style>
 <body><header><button id="back" onclick="if(!active||confirm('Вернуться в меню и сбросить счёт?'))home()">← Ёлки, играем!</button><div><button id="sound" onclick="voice=!voice;this.textContent=voice?'Голос вкл.':'Голос выкл.';say(last)">Голос вкл.</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Во весь экран ⛶</button></div></header><main></main>
 <script>
-const data=QUESTIONS,m=document.querySelector('main'),teams=['Мандарины','Снежинки'],family='Наши истории' in data[2],titles=['Сто очков',family?'Семейный чат':'С подвохом','Тема и цена'],total=[data[0].length,data[1].length,Object.keys(data[2]).length*3]
+const data=QUESTIONS,m=document.querySelector('main'),teams=['Мандарины','Снежинки'],family=!!data[3],titles=['Сто очков',family?'Семейный чат':'С подвохом','Тема и цена'],total=[data[0].length,data[1].length,Object.keys(data[2]).length*3]
 let voice=true,last='',active=false,g,q,n,turn,score,used,found,attempt,rec,price,sel,topic,miss
 function stop(){if(rec){rec.onend=rec.onerror=rec.onresult=null;rec.abort();rec=null}window.speechSynthesis?.cancel()}
 function say(t){last=t;stop();if(t&&voice&&window.speechSynthesis){let u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';speechSynthesis.speak(u)}}
 function btn(t,a,c=''){return '<button class="'+c+'" onclick="'+a+'">'+t+'</button>'}
 function show(html,t=''){m.innerHTML=html;say(t)}
 const arrow='<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 15H36M23 2l13 13-13 13"/></svg>'
-function home(){active=false;document.body.className='lobby';m.className='';show('<div class="poster cover"></div><div class="index"><div><div class="label">Новогодний выпуск</div><h1>Ёлки, <span>играем!</span></h1></div><nav>'+titles.map((t,i)=>btn('<i>0'+(i+1)+'</i><b>'+t+'</b><small>'+['5 раундов · Угадайте шесть ответов',family?'8 историй · Вспомните, как было':'8 вопросов · Выберите ответ','6 тем · 18 вопросов'][i]+'</small>'+arrow,'start('+i+')')).join('')+'</nav></div>')}
-function start(i){document.body.className='';m.className='intro';g=i;n=0;score=[0,0];turn=0;used=[];active=true;let text=['У каждой команды три попытки за раунд. По очереди называйте по одной версии. Повтор можно заменить. Очки придуманы для игры.','Выберите один из трёх ответов. Если промахнётесь, соперники получат шанс. Верный ответ приносит 10 очков.','По очереди выбирайте тему и цену. Если ответ неверный, соперники могут забрать вопрос. Штрафов нет.'][i];show('<div class="poster"></div><section><div class="label">Игра 0'+(i+1)+' / 03</div><h2>'+titles[i]+'</h2><p>'+text+'</p><small>Микрофон включается кнопкой «Сказать». Браузер может отправлять речь на сервер распознавания.</small>'+btn('Начать →','next()','go')+'</section>',titles[i]+'. '+text)}
+function home(){active=false;document.body.className='lobby';m.className='';show('<div class="poster cover"></div><div class="index"><div><div class="label">'+(family?'Ведущая вечера — '+settings.host:'Новогодний выпуск')+'</div><h1>Ёлки, <span>играем!</span></h1></div><nav>'+titles.map((t,i)=>btn('<i>0'+(i+1)+'</i><b>'+t+'</b><small>'+[total[0]+' раундов · Угадайте шесть ответов',family?total[1]+' историй · Вспомните, как было':'8 вопросов · Выберите ответ',(total[2]/3)+' тем · '+total[2]+ ' вопросов'][i]+'</small>'+arrow,'start('+i+')')).join('')+'</nav></div>')}
+function start(i){document.body.className='';m.className='intro';g=i;n=0;score=[0,0];turn=0;used=[];active=true;let text=['У каждой команды три попытки за раунд. По очереди называйте по одной версии. Повтор можно заменить. Очки придуманы для игры.','Выберите ответ мышкой, голосом или клавишами 1, 2, 3. Если промахнётесь, соперники получат шанс. Верный ответ приносит 10 очков.','По очереди выбирайте тему и цену. Если ответ неверный, соперники могут забрать вопрос. Штрафов нет.'][i];show('<div class="poster"></div><section><div class="label">Игра 0'+(i+1)+' / 03</div><h2>'+titles[i]+'</h2><p>'+text+'</p><small>Микрофон включается кнопкой «Сказать». Браузер может отправлять речь на сервер распознавания.</small>'+btn('Начать →','next()','go')+'</section>',titles[i]+'. '+text)}
 function scores(end=false){return '<div class="scores">'+teams.map((t,i)=>'<span><label class="'+(!end&&turn===i?'turn':'')+'">'+t+'</label><b>'+score[i]+'</b></span>').join('')+'</div>'}
 function progress(done=false){let count=total[g],frac=done?1:(n+(g?0:attempt/6))/count;return '<div class="progress"><span>'+titles[g]+'</span><div class="track" role="progressbar" aria-label="Пройдено" aria-valuenow="'+Math.round(100*frac)+'"><div style="width:'+frac*100+'%"></div></div>'+(done?'Финиш':(g?'Вопрос ':'Раунд ')+ (n+1)+' из '+count)+'</div>'}
-function next(){m.className='stage';turn=n%2;attempt=0;found=[];miss=-1;topic='';if(n===total[g]){active=false;let t=score[0]===score[1]?'Ничья!':'Победили '+teams[+(score[1]>score[0])]+'!';return show(progress(true)+'<h2>'+t+'</h2>'+scores(true)+btn('К играм','home()','go'),t)}
-if(g===2){let t=teams[turn]+', выбирайте вопрос!';return show(progress()+scores()+'<h2>'+t+'</h2><div class="board">'+Object.keys(data[2]).map((key,i)=>'<span>'+key+'</span>'+[0,1,2].map(j=>used.includes(i*3+j)?'<button disabled>—</button>':btn((j+1)*100,'choose('+(i*3+j)+')')).join('')).join('')+'</div>',t)}
-q=data[g][n];price=10;ask()}
+const settings=data[3]||{art:[1,1,6,5,0,3]}
+function scene(i){
+ return '<div class="scene" aria-hidden="true" style="--xy:'+[(i%3),Math.floor(i/3)].map(x=>[1,50,99][x]+'%').join(' ')+'"></div>'
+}
+function statusBar(end=false){return '<div class="status">'+progress(end)+scores(end)+'</div>'}
+function next(){
+ m.className='stage';turn=n%2;attempt=0;found=[];miss=-1;topic=''
+ if(n===total[g]){
+  active=false;m.classList.add('finale')
+  const t=score[0]===score[1]?'Ничья!':'Победили '+teams[+(score[1]>score[0])]+'!'
+  const finale=settings.phrase?'<div class="row"><p>'+settings.phrase+'</p>'+btn('Все вместе!','chorus(this)','mint')+'</div>':''
+  return show(progress(true)+scene(8)+'<h2>'+t+'</h2>'+scores(true)+finale+btn('К играм','home()','go'),t+' '+(settings.phrase||''))
+ }
+ if(g===2){
+  const t=teams[turn]+', выбирайте вопрос!'
+  return show(statusBar()+'<h2>'+t+'</h2><div class="topics">'+Object.keys(data[2]).map((key,i)=>'<section class="topic"><b>'+key+'</b><div>'+[0,1,2].map(j=>used.includes(i*3+j)?'<button disabled>—</button>':btn((j+1)*100,'choose('+(i*3+j)+')')).join('')+'</div></section>').join('')+'</div>',t)
+ }
+ q=data[g][n];price=10;ask()
+}
+function chorus(button){
+ const reply=document.createElement('strong')
+ reply.textContent=settings.reply
+ button.replaceWith(reply)
+ say(settings.reply)
+}
+window.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='INPUT')return
+ const i='123'.indexOf(e.key)
+ if(i>=0&&e.key.length===1)m.querySelectorAll('.choice')[i]?.click()
+})
 function choose(k){used.push(k);price=(k%3+1)*100;topic=Object.keys(data[2])[Math.floor(k/3)];q=data[2][topic][k%3];ask()}
 const pts=[32,24,17,13,9,5]
 function options(){return q[1].split(',').map(a=>a.split('|'))}
-function grid(all=false){return '<div class="grid">'+options().map(([a],i)=>'<div class="'+(found.includes(i)?'hit':all?'open':'')+'">'+(all||found.includes(i)?a+' <b>'+pts[i]+'</b>':'0'+(i+1))+'</div>').join('')+'</div>'}
-function base(){return progress()+scores()+'<div class="label">'+(topic?topic+' · ':'')+(g?price+' очков':'Ход '+(attempt+1)+' из 6')+'</div><h2>'+q[0]+'</h2>'+(g?'':grid())}
-function ask(){let choices=g===1?'<div class="row">'+q[3].map((a,i)=>i===miss?'<button class="choice" disabled>'+a+'</button>':btn('АБВ'[i]+'. '+a,'pick('+i+')','choice')).join('')+'</div>':''
-show(base()+'<strong>'+teams[turn]+', ваш ответ?</strong>'+choices+'<form onsubmit="check();return false"><button type=button class=mint onclick="listen()">Сказать</button><input autocomplete="off" maxlength=100 placeholder="Ваш ответ" aria-label="Ответ"><button class=go>Проверить</button></form><div class="row actions">'+btn('Повторить','say(last)')+btn('Пас','judge(-1)')+'</div><div id=note>Нажмите «Сказать», произнесите ответ и проверьте текст.</div>',teams[turn]+'. '+q[0]+(g===1?' '+q[3].join('. Или '):''))}
+function grid(all=false,extra=-1){return '<div class="grid">'+options().map(([a],i)=>'<div class="'+((found.includes(i)||i===extra)?'hit':all?'open':'')+'">'+(all||(found.includes(i)||i===extra)?a+' <b>'+pts[i]+'</b>':'0'+(i+1))+'</div>').join('')+'</div>'}
+function illustration(){return !g?[6,0,7,3,6,3][n]:g===1?(q[5]??[6,7,0][n%3]):settings.art[Object.keys(data[2]).indexOf(topic)]}
+function survey(all=false,extra=-1){
+ return '<div class="survey"><section>'+scene(illustration())+'<div class="kicker">'+(all?'Все ответы · раунд '+(n+1):'Ход '+(attempt+1)+' из 6')+'</div><h2>'+q[0]+'</h2></section>'+grid(all,extra)+'</div>'
+}
+function panel(){
+ if(!g)return survey()
+ let art=illustration(),label=topic||q[4]||titles[g]
+ const bg=['#083e36','#105339','#392052','#82291c','#762831','#102b4a','#073e36','#133652'][art]
+ const variant=g===1?n%3:price/100-1
+ return '<div style="--bg:'+bg+'" class="prompt '+['','letter','reverse'][variant]+'"><section><div class="kicker">'+label+'　/　'+price+' очков</div><h2 class="'+(q[0].length<=61?'short':q[0].length>101?'long':'')+'">'+q[0]+'</h2></section>'+scene(art)+'</div>'
+}
+function ask(){
+ m.className='stage play'
+ let choices=g===1?'<div class="choices">'+q[3].map((a,i)=>i===miss?'<button class="choice" disabled>'+a+'</button>':btn('<b>'+'АБВ'[i]+'</b>'+a,'pick('+i+')','choice')).join('')+'</div>':''
+ let controls='<div class="control"><strong>'+teams[turn]+', ваш ход</strong><form onsubmit="check();return false"><button type=button class=mint onclick="listen()">Сказать</button><input autocomplete="off" maxlength=100 placeholder="Ваш ответ" aria-label="Ответ"><button class=go>Проверить</button></form><div class="row actions">'+btn('Повторить','say(last)')+btn('Пас','judge(-1)')+'</div></div><div id="note" role="status"></div>'
+ show(statusBar()+panel()+choices+controls,teams[turn]+'. '+q[0]+(g===1?' '+q[3].join('. Или '):''))
+}
 function listen(){stop();let R=window.SpeechRecognition||window.webkitSpeechRecognition,info=document.querySelector('#note'),field=document.querySelector('input');if(!R)return info.textContent='Нет распознавания речи. Введите ответ или откройте в Chrome.';rec=new R();rec.lang='ru-RU';info.textContent='Слушаю…';rec.onresult=e=>{field.value=e.results[0][0].transcript;info.textContent='Проверьте фразу и нажмите «Проверить».'};rec.onerror=()=>info.textContent='Не удалось услышать. Проверьте доступ к микрофону и интернет или введите ответ.';rec.onend=()=>{rec=null;if(info.textContent==='Слушаю…')info.textContent='Попробуйте ещё раз.'};try{rec.start()}catch{rec.onerror()}}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim()
 function pick(i){document.querySelector("input").value=q[3][i];check()}
@@ -55,9 +119,25 @@ let k=options().findIndex(arr=>arr.some(a=>{let w=norm(a);return w===v||(!g&&w.l
 if(found.includes(k)){document.querySelector('#note').textContent='Уже открыто! Попробуйте ещё раз.';return}
 if(g===1)miss=q[3].findIndex(a=>norm(a)===v)
 judge(k)}
-function judge(k){sel=k;let reveal=g&&(k>=0||attempt);let t=k<0?(g?'Мимо!':'Такой версии нет на табло'):options()[k][0]+' · +'+(g?price:pts[k]);if(k<0&&reveal)t='Ответ — '+options()[0][0]
-show(base()+'<div class="result">'+t+'</div>'+(reveal?'<p>'+q[2]+'</p>':'')+'<div class=row>'+(!reveal?btn('Исправить ввод','miss=-1;ask()'):'')+(g?btn(k<0?'Засчитать вручную':'Не засчитывать','judge('+(k<0?0:-1)+')'):'')+btn(g&&k<0&&!attempt?'Передать ход':'Дальше →','accept()','go')+'</div>',t+(reveal?'. '+q[2]:''))}
-function accept(){if(sel>=0){score[turn]+=g?price:pts[sel];found.push(sel)}attempt++;turn=1-turn;if(g?sel<0&&attempt<2:attempt<6)return ask()
-if(g){n++;return next()}show(progress()+scores(true)+'<h2>Все версии раунда</h2>'+grid(true)+'<small>Зелёным отмечены угаданные ответы</small>'+btn(n+1===total[g]?'Итоги':'Следующий раунд','n++;next()','go'),'Открываем все версии!')}
+function judge(k){
+ sel=k
+ const reveal=g&&(k>=0||attempt)
+ let t=k<0?(g?'Мимо!':'Такой версии нет на табло'):options()[k][0]+' · +'+(g?price:pts[k])
+ if(k<0&&reveal)t='Ответ — '+options()[0][0]
+ const actions=(!reveal?btn('Исправить ввод','miss=-1;ask()'):'')+(g?btn(k<0?'Засчитать вручную':'Не засчитывать','judge('+(k<0?0:-1)+')'):'')+btn(g&&k<0&&!attempt?'Передать ход':'Дальше →','accept()','go')
+ let body='<div class="verdict">'+scene(k>=0?illustration():6)+'<section><div class="kicker">'+teams[turn]+'</div><h2>'+q[0]+'</h2><div class="result">'+t+'</div>'+(reveal?'<p>'+q[2]+'</p>':'')+'</section></div>'
+ if(!g){
+   body=survey(false,k)+'<div class="result">'+t+'</div>'
+ }
+ show(statusBar()+body+'<div class="row">'+actions+'</div>',t+(reveal?'. '+q[2]:''))
+}
+function accept(){
+ if(sel>=0){score[turn]+=g?price:pts[sel];found.push(sel)}
+ attempt++;turn=1-turn
+ if(g?sel<0&&attempt<2:attempt<6)return ask()
+ if(g){n++;return next()}
+ m.className='stage'
+ show('<div class="status">'+progress()+scores(true)+'</div>'+survey(true)+'<div class="row"><span>Зелёным отмечены угаданные ответы</span>'+btn(n+1===total[g]?'Итоги':'Следующий раунд','n++;next()','go')+'</div>','Открываем все версии!')
+}
 home()
 </script></body></html>

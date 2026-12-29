@@ -7,5 +7,5 @@ data=json.loads(Path(sys.argv[1] if private else 'questions.json').read_text())
 out=Path('game.html').read_text()
 for font in ('golostext','unbounded'):
     out=out.replace(font.upper()+'FONT',encode(font+'.ttf')).replace(font.upper()+'LICENSE',Path(font+'.txt').read_text())
-out=out.replace('ARTDATA',encode('poster.png')).replace('QUESTIONS',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
+out=out.replace('SCENEDATA',encode('scenes.png')).replace('ARTDATA',encode('poster.png')).replace('QUESTIONS',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
 Path('../family.html' if private else 'index.html').write_text(out)
